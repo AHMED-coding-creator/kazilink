@@ -16,8 +16,7 @@
       jobs: DATA.buildDefaultJobs(),
       applications: JSON.parse(JSON.stringify(DATA.defaultApplications)),
       siteConfig: JSON.parse(JSON.stringify(DATA.defaultSiteConfig)),
-      inquiries: JSON.parse(JSON.stringify(DATA.defaultInquiries)),
-      assignment: JSON.parse(JSON.stringify(DATA.defaultAssignment))
+      inquiries: JSON.parse(JSON.stringify(DATA.defaultInquiries))
     };
   }
 
@@ -34,23 +33,7 @@
           ...base.siteConfig,
           ...(parsed.siteConfig || {})
         },
-        inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : base.inquiries,
-        assignment: {
-          ...base.assignment,
-          ...(parsed.assignment || {}),
-          groupInfo: {
-            ...base.assignment.groupInfo,
-            ...((parsed.assignment && parsed.assignment.groupInfo) || {})
-          },
-          commercialisation: {
-            ...base.assignment.commercialisation,
-            ...((parsed.assignment && parsed.assignment.commercialisation) || {})
-          },
-          checklist: {
-            ...base.assignment.checklist,
-            ...((parsed.assignment && parsed.assignment.checklist) || {})
-          }
-        }
+        inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : base.inquiries
       };
     } catch (e) {
       return buildInitialState();
