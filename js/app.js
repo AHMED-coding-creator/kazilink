@@ -1,5 +1,5 @@
 /**
- * KaziLink — Main Live Prototype UI & Router
+ * KaziLink — Platform UI & Router
  */
 
 (function () {
@@ -7,9 +7,7 @@
   const Store = window.KaziStore;
 
   const ui = {
-    mode: 'app', // 'app' | 'hub'
     appTab: 'home', // home | jobs | workers | post | manage | profile | contact | admin
-    hubTab: 'overview', // overview | problem | design | testing | business | report
     adminUnlocked: false,
     adminSubTab: 'settings', // settings | inbox | workers | jobs
     jobSearch: '',
@@ -76,7 +74,6 @@
         </div>
       `;
       document.getElementById('topAdminShortcut')?.addEventListener('click', () => {
-        ui.mode = 'app';
         ui.appTab = 'admin';
         render();
       });
@@ -102,22 +99,11 @@
         <div class="footer-links">
           <button class="link-btn" id="footerContactBtn">Service & Contact</button>
           <button class="link-btn" id="footerAdminBtn">Admin</button>
-          <button class="link-btn" id="footerResetBtn">Reset Demo Data</button>
         </div>
       `;
-      document.getElementById('footerContactBtn')?.addEventListener('click', () => { ui.mode = 'app'; ui.appTab = 'contact'; render(); });
-      document.getElementById('footerAdminBtn')?.addEventListener('click', () => { ui.mode = 'app'; ui.appTab = 'admin'; render(); });
-      document.getElementById('footerResetBtn')?.addEventListener('click', () => {
-        if (confirm('Reset all demo jobs, workers, applications, and templates?')) {
-          Store.resetDemo(); toast('Demo data reset.');
-        }
-      });
+      document.getElementById('footerContactBtn')?.addEventListener('click', () => { ui.appTab = 'contact'; render(); });
+      document.getElementById('footerAdminBtn')?.addEventListener('click', () => { ui.appTab = 'admin'; render(); });
     }
-
-    document.getElementById('modeAppBtn').classList.toggle('active', ui.mode === 'app');
-    document.getElementById('modeHubBtn').classList.toggle('active', ui.mode === 'hub');
-    document.getElementById('modeAppBtn').setAttribute('aria-selected', String(ui.mode === 'app'));
-    document.getElementById('modeHubBtn').setAttribute('aria-selected', String(ui.mode === 'hub'));
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       el.textContent = t(el.dataset.i18n);
@@ -130,52 +116,31 @@
   function renderSubnav() {
     const subnav = document.getElementById('subnav');
     const m = Store.getMetrics();
-    if (ui.mode === 'app') {
-      const tabs = [
-        { id: 'home', label: t('navHome') },
-        { id: 'jobs', label: t('navJobs'), badge: m.openJobs || null },
-        { id: 'workers', label: t('navWorkers'), badge: m.totalWorkers || null },
-        { id: 'post', label: t('navPost') },
-        { id: 'manage', label: t('navManage'), badge: m.pendingApps || null, badgeCls: 'amber' },
-        { id: 'profile', label: t('navProfile') },
-        { id: 'contact', label: t('navContact') },
-        { id: 'admin', label: t('navAdmin'), badge: m.pendingInquiries || null, badgeCls: 'amber' }
-      ];
-      subnav.innerHTML = tabs.map((tab) => `
-        <button class="nav-tab ${ui.appTab === tab.id ? 'active' : ''}" data-app-tab="${tab.id}">
-          ${escapeHtml(tab.label)}
-          ${tab.badge ? `<span class="nav-badge ${tab.badgeCls || ''}">${tab.badge}</span>` : ''}
-        </button>
-      `).join('');
-    } else {
-      const tabs = [
-        { id: 'overview', label: '1. Overview & Rubric' },
-        { id: 'problem', label: '2. Problem & Evidence' },
-        { id: 'design', label: '3. Design & Setup' },
-        { id: 'testing', label: '4. User Testing & Retest' },
-        { id: 'business', label: '5. Commercialisation' },
-        { id: 'report', label: '6. Report & Live Demo' }
-      ];
-      subnav.innerHTML = tabs.map((tab) => `
-        <button class="nav-tab ${ui.hubTab === tab.id ? 'active' : ''}" data-hub-tab="${tab.id}">
-          ${escapeHtml(tab.label)}
-        </button>
-      `).join('');
-    }
+    const tabs = [
+      { id: 'home', label: t('navHome') },
+      { id: 'jobs', label: t('navJobs'), badge: m.openJobs || null },
+      { id: 'workers', label: t('navWorkers'), badge: m.totalWorkers || null },
+      { id: 'post', label: t('navPost') },
+      { id: 'manage', label: t('navManage'), badge: m.pendingApps || null, badgeCls: 'amber' },
+      { id: 'profile', label: t('navProfile') },
+      { id: 'contact', label: t('navContact') },
+      { id: 'admin', label: t('navAdmin'), badge: m.pendingInquiries || null, badgeCls: 'amber' }
+    ];
+    subnav.innerHTML = tabs.map((tab) => `
+      <button class="nav-tab ${ui.appTab === tab.id ? 'active' : ''}" data-app-tab="${tab.id}">
+        ${escapeHtml(tab.label)}
+        ${tab.badge ? `<span class="nav-badge ${tab.badgeCls || ''}">${tab.badge}</span>` : ''}
+      </button>
+    `).join('');
   }
 
   function renderRoleStrip() {
     const strip = document.getElementById('roleStrip');
     const state = Store.getState();
-    if (ui.mode !== 'app') {
-      strip.classList.add('hidden');
-      return;
-    }
     strip.classList.remove('hidden');
-    const currentWorker = state.workers.find((w) => w.id === state.currentWorkerId);
     strip.innerHTML = `
       <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap">
-        <strong style="color:#1e3a8a">Active Demo Mode:</strong>
+        <strong style="color:#1e3a8a">Switch View:</strong>
         <div class="role-toggle">
           <button class="role-btn ${state.activeRole === 'worker' ? 'active' : ''}" data-set-role="worker">${escapeHtml(t('roleWorker'))}</button>
           <button class="role-btn ${state.activeRole === 'employer' ? 'active' : ''}" data-set-role="employer">${escapeHtml(t('roleEmployer'))}</button>
@@ -463,7 +428,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">${escapeHtml(t('navPost'))}</h1>
-          <p class="page-desc">Core Employer Task: publish a casual job below and watch it appear live in <strong>Find Jobs</strong> immediately.</p>
+          <p class="page-desc">Publish a casual job below and it will appear live in <strong>Find Jobs</strong> immediately.</p>
         </div>
       </div>
 
@@ -550,12 +515,12 @@
       </div>
 
       <div class="info-box">
-        <strong>Testing-Driven Features Live Here:</strong> Every hired job produces a shareable <strong>Work Agreement</strong> (with agreed TZS wage & phone), supports <strong>Reopen Job</strong> if a worker becomes unavailable, and updates worker star ratings on completion.
+        <strong>Safe Hiring Protection:</strong> Every hired job generates a shareable <strong>Work Agreement</strong> (with agreed TZS wage & phone), allows you to <strong>Reopen Job</strong> if a worker becomes unavailable, and updates worker star ratings on completion.
       </div>
 
       <div class="card" style="margin-bottom:1.1rem">
         <div class="card-header">
-          <h2 class="card-title">Employer Hub — Incoming Applicants & Bookings</h2>
+          <h2 class="card-title">Employer Desk — Incoming Applicants & Bookings</h2>
           <div style="display:flex;gap:0.35rem;flex-wrap:wrap">
             ${['all', 'Open', 'Assigned', 'Completed'].map((st) => `
               <button class="btn btn-sm ${ui.manageFilter === st ? 'btn-dark' : 'btn-secondary'}" data-manage-filter="${st}">${st === 'all' ? 'All' : st}</button>
@@ -845,10 +810,9 @@
           </p>
           <form id="adminLoginForm" class="form-group" style="text-align:left;gap:0.65rem">
             <label class="label">Admin PIN</label>
-            <input class="input" name="pin" type="password" inputmode="numeric" required placeholder="Enter PIN (default: 1234)" style="text-align:center;font-size:1.1rem;letter-spacing:0.25em" />
+            <input class="input" name="pin" type="password" inputmode="numeric" required placeholder="Enter Admin PIN" style="text-align:center;font-size:1.1rem;letter-spacing:0.25em" />
             <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Unlock Admin Panel</button>
           </form>
-          <p style="margin:0.85rem 0 0;font-size:0.78rem;color:#64748b">Demo default PIN: <code>1234</code> (you can change it inside Admin Settings).</p>
         </div>
       `;
     }
@@ -1011,6 +975,7 @@
         <div class="header-actions">
           <button class="btn btn-secondary" id="adminBackupBtn">↓ Download JSON Backup</button>
           <button class="btn btn-secondary" id="adminCsvBtn">↓ Export Jobs CSV</button>
+          <button class="btn btn-secondary" id="adminResetBtn">Reset Sample Data</button>
           <button class="btn btn-danger" id="adminLockBtn">Lock Admin</button>
         </div>
       </div>
@@ -1192,20 +1157,15 @@
     renderRoleStrip();
 
     const main = document.getElementById('mainContent');
-    if (ui.mode === 'app') {
-      if (ui.appTab === 'home') main.innerHTML = renderHome();
-      else if (ui.appTab === 'jobs') main.innerHTML = renderJobs();
-      else if (ui.appTab === 'workers') main.innerHTML = renderWorkers();
-      else if (ui.appTab === 'post') main.innerHTML = renderPostJob();
-      else if (ui.appTab === 'manage') main.innerHTML = renderManage();
-      else if (ui.appTab === 'profile') main.innerHTML = renderProfile();
-      else if (ui.appTab === 'contact') main.innerHTML = renderContact();
-      else if (ui.appTab === 'admin') main.innerHTML = renderAdmin();
-      bindAppEvents();
-    } else if (window.KaziHub) {
-      main.innerHTML = window.KaziHub.renderTab(ui.hubTab);
-      window.KaziHub.bindEvents(ui.hubTab);
-    }
+    if (ui.appTab === 'home') main.innerHTML = renderHome();
+    else if (ui.appTab === 'jobs') main.innerHTML = renderJobs();
+    else if (ui.appTab === 'workers') main.innerHTML = renderWorkers();
+    else if (ui.appTab === 'post') main.innerHTML = renderPostJob();
+    else if (ui.appTab === 'manage') main.innerHTML = renderManage();
+    else if (ui.appTab === 'profile') main.innerHTML = renderProfile();
+    else if (ui.appTab === 'contact') main.innerHTML = renderContact();
+    else if (ui.appTab === 'admin') main.innerHTML = renderAdmin();
+    bindAppEvents();
   }
   window.renderKazi = render;
 
@@ -1410,7 +1370,7 @@
         toast('Admin Panel unlocked!');
         render();
       } else {
-        toast('Wrong PIN! Default demo PIN is 1234.', 'error');
+        toast('Incorrect Admin PIN. Please try again.', 'error');
       }
     });
     document.getElementById('adminLockBtn')?.addEventListener('click', () => {
@@ -1423,6 +1383,12 @@
     });
     document.getElementById('adminCsvBtn')?.addEventListener('click', () => {
       Store.exportJobsCsv(); toast('Jobs exported to CSV.');
+    });
+    document.getElementById('adminResetBtn')?.addEventListener('click', () => {
+      if (confirm('Reset all sample jobs, workers, and settings back to defaults?')) {
+        Store.resetDemo();
+        toast('Data reset to defaults.');
+      }
     });
     document.querySelectorAll('[data-admin-sub]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1473,14 +1439,10 @@
   }
 
   function init() {
-    document.getElementById('modeAppBtn').addEventListener('click', () => { ui.mode = 'app'; render(); });
-    document.getElementById('modeHubBtn').addEventListener('click', () => { ui.mode = 'hub'; render(); });
-    document.querySelector('.brand').addEventListener('click', () => { ui.mode = 'app'; ui.appTab = 'home'; render(); });
+    document.querySelector('.brand').addEventListener('click', () => { ui.appTab = 'home'; render(); });
     document.getElementById('subnav').addEventListener('click', (e) => {
       const a = e.target.closest('[data-app-tab]');
-      const h = e.target.closest('[data-hub-tab]');
       if (a) { ui.appTab = a.dataset.appTab; render(); }
-      else if (h) { ui.hubTab = h.dataset.hubTab; render(); }
     });
     document.getElementById('langToggleBtn').addEventListener('click', () => {
       const next = Store.getState().lang === 'en' ? 'sw' : 'en';
