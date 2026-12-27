@@ -1,11 +1,10 @@
 /**
- * KaziLink — Seed Data, EN/SW Translations & Assignment Templates
- * "A Web-Based System for Connecting Casual Workers with Employers"
- * Zanzibar University — BBIT Year 2 Practical Innovation Assignment
+ * KaziLink — Platform Seed Data & EN/SW Translations
+ * Connecting Casual Workers with Trusted Employers in Zanzibar
  */
 
 window.KAZILINK_DATA = {
-  STORE_KEY: 'kazilink_state_v5',
+  STORE_KEY: 'kazilink_prod_v1',
 
   defaultSiteConfig: {
     siteName: 'KaziLink',
@@ -286,7 +285,7 @@ window.KAZILINK_DATA = {
         title: 'Campus Seminar Chair & Tent Setup',
         category: 'Event Setup & Helper',
         location: 'Tunguu',
-        employerName: 'ZU Entrepreneurship Club',
+        employerName: 'Zanzibar Innovation Forum',
         employerPhone: '+255 774 330 225',
         wage: 18000,
         duration: '1 day',
@@ -364,128 +363,8 @@ window.KAZILINK_DATA = {
     }
   ],
 
-  defaultAssignment: {
-    groupInfo: {
-      university: 'Zanzibar University',
-      program: 'Bachelor of Business Information Technology (Year 2)',
-      course: 'Technological Innovation in Entrepreneurship',
-      assignmentTitle: 'KaziLink — Connecting Casual Workers with Employers',
-      community: 'Casual day workers (vibarua) and local employers in Zanzibar (Tunguu, Fuoni, Stone Town, Chukwani)',
-      submissionDate: '',
-      members: [
-        { name: 'AHMED ISSA ALI', regNo: '252030466', role: 'Lead Developer, Admin & System Owner', contribution: 'Built KaziLink web platform, Admin Panel, Service & Contact workflow, and coordinated final deployment.' },
-        { name: 'Natasha', regNo: '2520101540', role: 'Problem Research & UI/UX Lead', contribution: 'Conducted worker/employer interviews, refined KaziLink user journey, compiled report documentation.' },
-        { name: 'Naifat', regNo: '2520101531', role: 'Testing, Business Model & Commercialisation Lead', contribution: 'Led external user testing & retesting, prepared TZS pricing/competitor analysis, pitched pilot to local employers.' }
-      ]
-    },
-
-    interviews: [
-      {
-        id: 'INT-1',
-        label: 'Casual Worker 1 [TEMPLATE]',
-        location: 'Tunguu Junction (Sample)',
-        painPoint: 'Waits 3–5 hours roadside for daily work; loses transport money on days without getting hired.',
-        frequency: 'Daily',
-        willingToPay: 'Free profile preferred; willing to pay TZS 500–1,000 when a job is secured',
-        notes: 'Replace this template with your real anonymous interview finding.'
-      },
-      {
-        id: 'INT-2',
-        label: 'Employer / Hostel Manager [TEMPLATE]',
-        location: 'Fuoni (Sample)',
-        painPoint: 'Struggles to find a trustworthy plumber or cleaner quickly; worried about reliability and fair pricing.',
-        frequency: '2–3 times/month',
-        willingToPay: 'Yes (TZS 2,000–5,000 urgent posting or TZS 15,000/mo business plan)',
-        notes: 'Replace this template with your real anonymous interview finding.'
-      },
-      {
-        id: 'INT-3',
-        label: 'Casual Worker 2 [TEMPLATE]',
-        location: 'Mwanakwerekwe (Sample)',
-        painPoint: 'Word-of-mouth jobs are irregular and clients sometimes dispute the agreed wage after work is finished.',
-        frequency: 'Weekly',
-        willingToPay: 'Yes if verified badge brings steady repeat employers',
-        notes: 'Replace this template with your real anonymous interview finding.'
-      }
-    ],
-
-    testLogs: [
-      {
-        id: 'TST-1',
-        testerLabel: 'Tester 1 [TEMPLATE]',
-        consent: true,
-        task: 'As a casual worker, find a Plumbing job in Tunguu and apply with your proposed daily wage.',
-        expected: 'Filter jobs quickly, submit application in under 45 seconds, and see confirmation in My Applications.',
-        actual: 'Completed in 52 seconds; asked for Kiswahili labels so workers understand buttons faster.',
-        difficulty: 'Initial prototype used English-only navigation labels.',
-        status: 'Partial',
-        changeMade: 'Added one-click EN / SW (English / Kiswahili) toggle across navigation and core actions.',
-        retestResult: 'Pass — Tester applied in 24 seconds using Swahili mode.'
-      },
-      {
-        id: 'TST-2',
-        testerLabel: 'Tester 2 [TEMPLATE]',
-        consent: true,
-        task: 'As an employer, post an urgent job, review the applicant, and hire the worker with an agreed wage.',
-        expected: 'Clear proof of agreed daily wage, start date, and phone number to avoid payment disputes.',
-        actual: 'First version updated job status only — lacked a shareable Work Agreement summary.',
-        difficulty: 'Both parties wanted written confirmation they can copy to WhatsApp/SMS.',
-        status: 'Fail -> Fixed',
-        changeMade: 'Built Booking / Work Agreement Receipt modal with one-click Copy for WhatsApp/SMS.',
-        retestResult: 'Pass — Employer hired worker, copied agreement text, and marked job completed + 5-star rated.'
-      },
-      {
-        id: 'TST-3',
-        testerLabel: 'Tester 3 [TEMPLATE]',
-        consent: true,
-        task: 'Handle a situation where a hired worker becomes unavailable before the job starts.',
-        expected: 'Employer can reopen the job to hire another applicant without retyping the whole post.',
-        actual: 'First version had no Cancel/Reopen button for Assigned jobs.',
-        difficulty: 'Employers would lose time reposting urgent work.',
-        status: 'Fail -> Fixed',
-        changeMade: 'Added "Reopen Job" action in Bookings & Applications that safely resets status back to Open.',
-        retestResult: 'Pass — Employer reopened job and immediately hired the next applicant.'
-      }
-    ],
-
-    commercialisation: {
-      targetCustomer: 'Local employers (hostels, guesthouses, small businesses, landlords, event organisers, contractors) AND skilled/unskilled casual workers across Zanzibar.',
-      pricingModel: 'Worker-Free Freemium + Employer Revenue: Casual workers register & apply FREE. Employers get 2 free job posts/month → Pay-per-urgent/featured post: TZS 2,000 | Employer Pro Plan (unlimited posts, direct worker invites, priority verified list): TZS 15,000/month | Optional ID Verification badge for workers: TZS 3,000 one-time.',
-      outreachStep: '[TEMPLATE] Demonstrated KaziLink to 3 local employers (a student hostel, mini-mart, and guesthouse) and 5 casual workers near Tunguu / Fuoni with a live phone demo.',
-      outreachResponse: '[TEMPLATE] Replace with real response: e.g., 2 employers offered to post real cleaning/repair tasks during a 2-week free pilot; 4 workers asked to add their phone numbers immediately.',
-      nextStep: '[TEMPLATE] Run the 2-week pilot with verified ID checks, collect 5+ completed ratings, and introduce TZS 2,000 urgent featured postings via mobile money (M-Pesa / Mixx by Yas).',
-      startupCost: 150000,
-      monthlyCost: 60000,
-      pricePerPlan: 15000,
-      targetEmployers: 20,
-      featuredPosts: 30,
-      featuredPrice: 2000
-    },
-
-    checklist: {
-      c1: false,
-      c2: true,
-      c3: true,
-      c4: false,
-      c5: false,
-      c6: false,
-      c7: false,
-      c8: false
-    },
-
-    weekPlan: [
-      { week: 1, title: 'Identify casual-work problem & interview workers + employers in Zanzibar.', status: 'In Progress' },
-      { week: 2, title: 'Sketch KaziLink flows, define success tests & identify paying customer.', status: 'Done' },
-      { week: 3, title: 'Build working KaziLink website & test post → apply → hire → rate end-to-end.', status: 'Done' },
-      { week: 4, title: 'Test with 3+ external users, improve, retest & pitch pilot to local employers.', status: 'In Progress' },
-      { week: 5, title: 'Submit website, test logs & commercialisation evidence; deliver 3-member demo.', status: 'Pending' }
-    ]
-  },
-
   i18n: {
     en: {
-      appMode: 'Live Platform',
-      hubMode: 'Assignment Hub',
       navHome: 'Overview',
       navJobs: 'Find Jobs',
       navWorkers: 'Workers',
@@ -515,8 +394,6 @@ window.KAZILINK_DATA = {
       busy: 'Busy'
     },
     sw: {
-      appMode: 'Mfumo (KaziLink)',
-      hubMode: 'Ripoti & Kazi',
       navHome: 'Muhtasari',
       navJobs: 'Tafuta Kazi',
       navWorkers: 'Wafanyakazi',
